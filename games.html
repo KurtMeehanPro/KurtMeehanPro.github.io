@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#00051f">
-<title>Games · Kurt Meehan</title>
+<title>Kurt Meehan · Games &amp; Code</title>
 <link rel="stylesheet" href="games.css">
 </head>
 <body>
@@ -13,8 +13,11 @@
     <a class="home" href="./" aria-label="Back to the KM home page">KM</a>
     <span>Kurt Meehan</span>
   </header>
-  <h1>Play my games</h1>
-  <div class="games">
+  <h1 class="sr-only">Kurt Meehan: games and code</h1>
+  <div class="showcase">
+  <section aria-labelledby="games-label">
+    <h2 class="section-label" id="games-label">Games</h2>
+    <div class="games">
     <a class="game" href="/little-updraft/">
       <svg class="art sky" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#79cae6"/><stop offset="1" stop-color="#d8f1df"/></linearGradient></defs>
@@ -29,7 +32,7 @@
         <path fill="#ffebac" stroke="#593c51" stroke-width="2" d="M200 111q-15-1-28 2 10 15 24 7 5-3 4-9Z"/>
         <circle cx="217" cy="100" r="2.5" fill="#352636"/>
       </svg>
-      <div class="caption"><h2>Little Updraft</h2><p>Tap to fly. See how many gates you can clear.</p></div>
+      <div class="caption"><h3>Little Updraft</h3><p>Tap to fly. See how many gates you can clear.</p></div>
     </a>
     <a class="game" href="/survive-titanic/">
       <svg class="art ocean" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -42,10 +45,26 @@
         <path fill="#cedfef" opacity=".12" d="m189 145 122-1-15 9-35 5-18-4-24 3Z"/>
         <path fill="none" stroke="#88a9cc" stroke-width="1" opacity=".52" d="M15 151h109m-80 16h122m-153 14h67m84-13h31m99-6h92m-129 15h94m-134 12h164"/>
       </svg>
-      <div class="caption"><h2>Survive Titanic</h2><p>Explore what historical records can tell us about who survived.</p></div>
+      <div class="caption"><h3>Survive Titanic</h3><p>Based on the numbers, best guess, are you gonna make it?</p></div>
     </a>
+    </div>
+  </section>
+  <section aria-labelledby="code-label">
+    <h2 class="section-label" id="code-label">Code</h2>
+    <a class="game" href="https://github.com/KurtMeehanPro">
+      <svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="code" x2="0" y2="1"><stop stop-color="#282646"/><stop offset="1" stop-color="#12182e"/></linearGradient></defs>
+        <path fill="url(#code)" d="M0 0h400v200H0z"/>
+        <path d="M0 38h400M0 78h400M0 118h400M0 158h400M48 0v200M88 0v200M128 0v200M168 0v200M208 0v200M248 0v200M288 0v200M328 0v200M368 0v200" fill="none" stroke="#51516e" opacity=".64"/>
+        <rect x="105" y="47" width="190" height="106" rx="12" fill="#191e36" stroke="#9890b1" stroke-width="2"/>
+        <path d="M106 70h188" stroke="#615d7a"/>
+        <g fill="#9890b1"><circle cx="121" cy="59" r="2.5"/><circle cx="131" cy="59" r="2.5"/><circle cx="141" cy="59" r="2.5"/></g>
+        <path d="m173 96-17 13 17 13m54-26 17 13-17 13m-20-30-14 34" fill="none" stroke="#ffe3b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="caption"><h3>GitHub profile</h3><p>Browse my projects and source code.</p></div>
+    </a>
+  </section>
   </div>
-  <footer><a href="https://github.com/KurtMeehanPro">GitHub profile</a></footer>
 </main>
 </body>
 </html>

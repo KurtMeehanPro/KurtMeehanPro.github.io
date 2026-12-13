@@ -17,16 +17,34 @@
       padding: 24px;
     }
     main { width: min(100%, 480px); }
-    a { display: block; border-radius: 2px; }
+    a { position: relative; display: block; border-radius: 2px; }
     a:focus-visible { outline: 3px solid #fff5d8; outline-offset: 6px; }
     img { display: block; width: 100%; height: auto; }
+    .click-hint {
+      position: absolute;
+      inset: auto 0;
+      top: calc(100% + 2px);
+      color: #e8d9bd;
+      text-align: center;
+      font: 13px/1.2 system-ui, sans-serif;
+    }
   </style>
 </head>
 <body>
   <main>
     <a href="games.html" aria-label="Explore Kurt Meehan’s games">
       <img src="avatar.png" width="1254" height="1254" alt="Warm White KM avatar">
+      <span class="click-hint" aria-hidden="true" hidden>(click me)</span>
     </a>
   </main>
+  <script>
+    const avatarLink = document.querySelector('main a');
+    const clickHint = avatarLink.querySelector('.click-hint');
+    const showHint = setTimeout(() => { clickHint.hidden = false; }, 5000);
+    avatarLink.addEventListener('click', () => {
+      clearTimeout(showHint);
+      clickHint.hidden = true;
+    });
+  </script>
 </body>
 </html>

@@ -40,11 +40,18 @@
   <script>
     const avatarLink = document.querySelector('main a');
     const clickHint = avatarLink.querySelector('.click-hint');
-    const showHint = setTimeout(() => { clickHint.hidden = false; }, 5000);
-    avatarLink.addEventListener('click', () => {
+    let showHint;
+    function hideHint() {
       clearTimeout(showHint);
       clickHint.hidden = true;
+    }
+
+    window.addEventListener('pageshow', () => {
+      hideHint();
+      showHint = setTimeout(() => { clickHint.hidden = false; }, 5000);
     });
+    window.addEventListener('pagehide', hideHint);
+    avatarLink.addEventListener('click', hideHint);
   </script>
 </body>
 </html>

@@ -20,6 +20,14 @@
 #game-cards{container-type:inline-size}
 .film{grid-column:1/-1}
 .film:hover{transform:none}
+.film-player{position:relative;min-width:0}
+.film-play:not([hidden]){appearance:none;position:absolute;border-radius:0;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:#00051f url("assets/videos/russian-nesting-dolls/poster.jpg") center/cover no-repeat;color:#fff5df;font:600 1rem system-ui,sans-serif}
+.film-play span{position:absolute;top:74%;left:70%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:.55rem 1.1rem;white-space:nowrap;border:1px solid #fff5dfb3;border-radius:999px;background:#101832ec}
+.film-play span::before{content:"";border-block:.36em solid transparent;border-left:.58em solid currentColor}
+.film-play:hover span,.film-play:focus-visible span{background:#ffe0a6;color:#101832}
+.film-play:focus-visible{outline:3px solid #fff5df;outline-offset:-4px}
+.film-play[aria-busy="true"]{cursor:progress}
+.film-play[aria-busy="true"] span::before{display:none}
 .film video{display:block;width:100%;aspect-ratio:16/9;background:#00051f}
 .film video:focus-visible{outline:3px solid #fff5df;outline-offset:-3px}
 @container (min-width:38rem){
@@ -28,7 +36,8 @@
 }
 .showcase section:last-child .game{max-width:none}
 </style>
-<script defer src="assets/portfolio-analytics.js"></script>
+<script defer src="assets/portfolio-analytics.js?v=15"></script>
+<script defer src="assets/film-player.js"></script>
 </head>
 <body>
 <main>
@@ -64,11 +73,15 @@
       <div class="caption"><h3>Survive Titanic</h3><p>Based on the numbers, best guess, are you gonna make it?</p></div>
     </a>
     <article class="game film" data-category="videos" aria-labelledby="dolls-title">
-      <video controls playsinline preload="none" aria-labelledby="dolls-title"
-             poster="assets/videos/russian-nesting-dolls/poster.jpg"
-             src="assets/videos/russian-nesting-dolls/film.mp4">
-        <a href="assets/videos/russian-nesting-dolls/film.mp4">Watch Russian Nesting Dolls (MP4)</a>
-      </video>
+      <div class="film-player">
+        <video id="dolls-video" controls playsinline preload="none" aria-labelledby="dolls-title"
+               poster="assets/videos/russian-nesting-dolls/poster.jpg"
+               src="assets/videos/russian-nesting-dolls/film.mp4">
+          <a href="assets/videos/russian-nesting-dolls/film.mp4">Watch Russian Nesting Dolls (MP4)</a>
+        </video>
+        <button class="film-play" type="button" aria-label="Play Russian Nesting Dolls"
+                aria-controls="dolls-video" hidden><span>Play</span></button>
+      </div>
       <div class="caption">
         <h3 id="dolls-title">Russian Nesting Dolls</h3>
         <p>A 20-second animated short about a wooden doll with two surprises inside.</p>

@@ -13,7 +13,11 @@ The KM avatar on [kurtmeehanpro.github.io](https://kurtmeehanpro.github.io/) ope
 
 Place the web version of the 20-second film and its poster together in
 `assets/videos/russian-nesting-dolls/` as `film.mp4` and `poster.jpg`.
-The player uses native controls and loads the poster before playback.
+Choose Play anywhere on the poster, or focus the button and press Enter or
+Space. After playback starts, native controls handle pause, fullscreen and
+replay. Returning to Projects restores the poster. The next Play starts from
+the beginning. If `assets/film-player.js` is unavailable, the video retains
+its native controls.
 
 ## Anonymous portfolio counts
 
@@ -23,13 +27,15 @@ pages. No cookies or identifiers are sent. Cloudflare handles ordinary network
 information on receipt. Reports are best effort and cannot block site behavior.
 A page view is counted on each `pageshow`, including back/forward restoration.
 Project links count normal, keyboard and middle-button activations. Context-menu
-open/copy is intentionally not counted. While the film remains embedded,
-`russian_nesting_dolls_click` counts the first actual playback start in each page
-view (or the fallback MP4 link click); pauses/resumes and replays in that same
-view do not increment it. If the film moves to YouTube, an approved link marked
-`data-film-link` can emit the same event on activation, rather than playback;
-analytics will not supply a YouTube view count. The Projects footer covers
-portfolio analytics without changing the splash design.
+open/copy is intentionally not counted.
+
+The embedded film reports `russian_nesting_dolls_click` once per view when
+the browser confirms playback requested by the Play button. Failed or
+interrupted starts, restored media events, pauses, buffering and replays
+add no counts. Native fallback playback without a confirmed button request
+is unmeasured. The fallback MP4 link and any future approved video link
+marked `data-film-link` count as link activations.
+The Projects footer covers portfolio analytics without changing the splash design.
 
 Run the local mock harness with `python3 tests/portfolio_analytics.py` on macOS.
 No requests are made to the live endpoint during testing.

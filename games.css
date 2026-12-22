@@ -20,3 +20,5 @@ a:focus-visible{outline:3px solid #fff5df;outline-offset:4px}
 .section-label::after{content:"";height:1px;flex:1;background:#424b69}
 @media(max-width:52rem){.showcase{grid-template-columns:1fr}.showcase section:last-child .game{max-width:calc((100% - 1rem)/2)}}
 @media(max-width:37rem){main{width:calc(100% - 2rem)}.games{grid-template-columns:1fr}.showcase section:last-child .game{max-width:none}}
+
+.analytics-notice{margin-top:2rem;font-size:.75rem;line-height:1.5;color:#aab5cc}

@@ -1,89 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#00051f">
-<title>Kurt Meehan · Games &amp; Code</title>
-<link rel="stylesheet" href="games.css">
-<style>
-#game-filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
-#game-filters[hidden],#game-cards .game[hidden]{display:none}
-#game-filters button{font:inherit;font-size:.875rem;border:1px solid #64708f;border-radius:999px;background:#141d36;color:#fff5df;padding:.42rem .8rem;cursor:pointer;min-height:2.5rem}
-#game-filters button[aria-pressed="true"]{background:#ffe0a6;color:#172037;border-color:#ffe0a6}
-#game-filters button:focus-visible{outline:3px solid #fff5df;outline-offset:3px}
-.showcase section:last-child .game{max-width:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00051f">
+  <title>Kurt Meehan · Projects</title>
+  <link rel="canonical" href="projects.html">
+  <script>
+    location.replace('projects.html' + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=projects.html"></noscript>
+  <link rel="stylesheet" href="games.css">
 </head>
 <body>
-<main>
-  <header>
-    <a class="home" href="./" aria-label="Back to the KM home page">KM</a>
-    <span>Kurt Meehan</span>
-  </header>
-  <h1 class="sr-only">Kurt Meehan: games and code</h1>
-  <div class="showcase">
-  <section aria-labelledby="games-label">
-    <h2 class="section-label" id="games-label">Games</h2>
-    <div class="filters" id="game-filters" role="group" aria-label="Filter games" hidden>
-      <button type="button" data-filter="all" aria-pressed="true" aria-controls="game-cards">All</button>
-      <button type="button" data-filter="arcade" aria-pressed="false" aria-controls="game-cards">Arcade</button>
-      <button type="button" data-filter="ai" aria-pressed="false" aria-controls="game-cards">AI Games/Demos</button>
-    </div>
-    <div class="games" id="game-cards">
-    <a class="game" href="/little-updraft/" data-category="arcade">
-    <svg class="art" viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="garden" x2="0" y2="1"><stop stop-color="#244962"/><stop offset="1" stop-color="#a1bd9c"/></linearGradient></defs><path fill="url(#garden)" d="M0 0h400v200H0z"/><circle cx="303" cy="61" r="24" fill="#FFE9AD" opacity=".9"/><path d="M0 159Q76 105 135 154Q190 173 247 147T400 155v45H0z" fill="#507d69"/><path d="M0 178Q61 146 114 177T250 170T400 171v29H0z" fill="#365e51"/><g fill="#335d4d" stroke="#a6c68a" stroke-width="2"><path d="M266 0h44v53h-44zM266 144h44v56h-44z"/><rect x="261" y="47" width="54" height="12" rx="3"/><rect x="261" y="138" width="54" height="12" rx="3"/></g><g stroke="#533942" stroke-width="2"><ellipse cx="135" cy="107" rx="26" ry="19" fill="#ffe095"/><path d="m158 103 16 6-16 5z" fill="#ec9962"/><path d="M129 109q-23 22-23-2q10-12 23 2z" fill="#f4ad70"/><circle cx="148" cy="101" r="2.8" fill="#312735" stroke="none"/></g></svg>
-    <div class="caption"><h3>Little Updraft</h3><p>One button. Flap your way between garden towers.</p></div></a>
-    <a class="game" href="/survive-titanic/" data-category="ai">
-      <svg class="art ocean" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><linearGradient id="night" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101b3a"/><stop offset="1" stop-color="#324e70"/></linearGradient></defs>
-        <path fill="url(#night)" d="M0 0h400v200H0z"/>
-        <g fill="#c2d8ef" opacity=".75"><circle cx="33" cy="28" r="1"/><circle cx="71" cy="46" r="1.4"/><circle cx="128" cy="22" r="1.1"/><circle cx="170" cy="58" r="1"/><circle cx="207" cy="32" r="1.4"/><circle cx="284" cy="51" r="1"/><circle cx="363" cy="30" r="1.4"/><circle cx="385" cy="69" r="1"/></g>
-        <path fill="#b4cde3" d="m171 139 37-32 23-44 25 18 25-27 33 31 29 52Z"/>
-        <path fill="#789bbb" d="m231 63 25 18-15 38-36 19-34 1 37-32Zm50-9 33 31 29 52-55 2-17-20 19-27Z"/>
-        <path fill="#132b48" d="M0 137q145 4 400 0v63H0Z"/>
-        <path fill="#cedfef" opacity=".12" d="m189 145 122-1-15 9-35 5-18-4-24 3Z"/>
-        <path fill="none" stroke="#88a9cc" stroke-width="1" opacity=".52" d="M15 151h109m-80 16h122m-153 14h67m84-13h31m99-6h92m-129 15h94m-134 12h164"/>
-      </svg>
-      <div class="caption"><h3>Survive Titanic</h3><p>Based on the numbers, best guess, are you gonna make it?</p></div>
-    </a>
-    </div>
-  </section>
-  <section aria-labelledby="code-label">
-    <h2 class="section-label" id="code-label">Code</h2>
-    <a class="game" href="https://github.com/KurtMeehanPro">
-      <svg class="art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><linearGradient id="code" x2="0" y2="1"><stop stop-color="#282646"/><stop offset="1" stop-color="#12182e"/></linearGradient></defs>
-        <path fill="url(#code)" d="M0 0h400v200H0z"/>
-        <path d="M0 38h400M0 78h400M0 118h400M0 158h400M48 0v200M88 0v200M128 0v200M168 0v200M208 0v200M248 0v200M288 0v200M328 0v200M368 0v200" fill="none" stroke="#51516e" opacity=".64"/>
-        <rect x="105" y="47" width="190" height="106" rx="12" fill="#191e36" stroke="#9890b1" stroke-width="2"/>
-        <path d="M106 70h188" stroke="#615d7a"/>
-        <g fill="#9890b1"><circle cx="121" cy="59" r="2.5"/><circle cx="131" cy="59" r="2.5"/><circle cx="141" cy="59" r="2.5"/></g>
-        <path d="m173 96-17 13 17 13m54-26 17 13-17 13m-20-30-14 34" fill="none" stroke="#ffe3b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="caption"><h3>GitHub profile</h3><p>Browse my projects and source code.</p></div>
-    </a>
-  </section>
-  </div>
-</main>
-<script>
-    const games = document.getElementById('game-cards');
-    const cards = games.querySelectorAll('[data-category]');
-    const filters = document.getElementById('game-filters');
-    const buttons = filters.querySelectorAll('button[data-filter]');
-
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        for (const option of buttons) {
-          option.setAttribute('aria-pressed', String(option === button));
-        }
-        for (const card of cards) {
-          card.hidden = button.dataset.filter !== 'all'
-            && card.dataset.category !== button.dataset.filter;
-        }
-      });
-    }
-    filters.hidden = false;
-</script>
+  <main><a class="game caption" href="projects.html">Continue to Kurt Meehan’s projects</a></main>
 </body>
 </html>

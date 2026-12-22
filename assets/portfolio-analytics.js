@@ -35,11 +35,7 @@
     link.addEventListener('auxclick', track);
   }
 
-  let filmStarted = false;
-  window.addEventListener('pageshow', () => {
-    filmStarted = false;
-    report('page_view');
-  });
+  window.addEventListener('pageshow', () => report('page_view'));
 
   if (page === 'splash') {
     trackLink(document.querySelector('main a'), 'projects_click');
@@ -51,15 +47,11 @@
   trackLink(document.querySelector('#game-cards a[href="/survive-titanic/"]'),
     'survive_titanic_click');
 
-  // For the existing embedded film, count the first playback that actually
-  // starts in each page view, not buffering, pause/resume or filter changes.
+  // Only the player's confirmed first Play action emits filmstart. Safari
+  // can fire native media events on history restoration, even while paused.
   const film = document.querySelector('.film video');
   if (film) {
-    film.addEventListener('playing', () => {
-      if (filmStarted) return;
-      filmStarted = true;
-      report('russian_nesting_dolls_click');
-    });
+    film.addEventListener('filmstart', () => report('russian_nesting_dolls_click'));
     trackLink(film.querySelector('a'), 'russian_nesting_dolls_click');
   }
   // A future approved YouTube link can use this same outbound-click event.

@@ -16,12 +16,18 @@ class Page(HTMLParser):
         super().__init__()
         self.scripts = []
         self.tags = []
+        self.section = None
+        self.code_links = []
         self.active = None
         self.feed(path.read_text())
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
+        if tag == 'section':
+            self.section = attrs.get('aria-labelledby')
+        if tag == 'a' and self.section == 'code-label':
+            self.code_links.append(attrs)
         if tag == 'script':
             self.active = attrs
             if 'src' in attrs:
@@ -32,6 +38,8 @@ class Page(HTMLParser):
                 self.scripts.append(('', ''))
 
     def handle_endtag(self, tag):
+        if tag == 'section':
+            self.section = None
         if tag == 'script':
             self.active = None
 
@@ -60,7 +68,7 @@ class Target {
   focus() {document.activeElement=this;}
 }
 let splashLink = new Target(), hint = new Target(), little = new Target(),
-    titanic = new Target(), film = new Target(), fallback = new Target(),
+    titanic = new Target(), codeCard = new Target(), film = new Target(), fallback = new Target(),
     filmCard = new Target(), playButton = new Target(), filterMock=new Target(), buttonList=[];
 let paused=0;
 film.querySelector=(q)=>q==='a'?fallback:null;
@@ -86,6 +94,7 @@ globalThis.document=window.document=Object.assign(new Target(),{
       'main a':splashLink,
       '#game-cards a[href="/little-updraft/"]':little,
       '#game-cards a[href="/survive-titanic/"]':titanic,
+      'section[aria-labelledby="code-label"] a[href="https://github.com/KurtMeehanPro"]':codeCard,
       '.film video':film,
       '.film-play':playButton,
       '.film a[data-film-link]':null
@@ -196,7 +205,7 @@ assert {a.get('href') for t, a in doc.tags if t == 'a'} >= {'/little-updraft/', 
 assert any(t=='footer' and a.get('class')=='analytics-notice' for t,a in doc.tags)
 assert not any(t=='footer' for t,a in Page(ROOT/'index.html').tags)
 assert any(t=='a' and a.get('href')=='assets/videos/russian-nesting-dolls/film.mp4' for t,a in doc.tags)
-assert next(a['src'] for t,a in doc.tags if t=='script' and 'src' in a) == SENDER + '?v=15'
+assert next(a['src'] for t,a in doc.tags if t=='script' and 'src' in a) == SENDER + '?v=18'
 video, = [a for t,a in doc.tags if t=='video']
 assert video['src']=='assets/videos/russian-nesting-dolls/film.mp4'
 assert video['poster']=='assets/videos/russian-nesting-dolls/poster.jpg'
@@ -204,8 +213,10 @@ assert 'controls' in video and 'playsinline' in video and 'autoplay' not in vide
 play, = [a for t,a in doc.tags if t=='button' and 'film-play' in a.get('class','').split()]
 assert play['type']=='button' and 'hidden' in play and play['aria-label']=='Play Russian Nesting Dolls'
 assert play['aria-controls'] == video['id']
-assert any(t=='a' and a.get('href')=='https://github.com/KurtMeehanPro' for t,a in doc.tags)
-assert any(t=='script' and a.get('src')==SENDER+'?v=15' for t,a in Page(ROOT/'index.html').tags)
+code_card, = doc.code_links
+assert code_card['href'] == 'https://github.com/KurtMeehanPro'
+assert 'game' in code_card['class'].split() and 'target' not in code_card
+assert any(t=='script' and a.get('src')==SENDER+'?v=18' for t,a in Page(ROOT/'index.html').tags)
 
 # Each case gets a fresh JS global scope. Only cache hits reuse the original
 # document. Collect all failures so a false positive cannot mask a missed play.
@@ -222,6 +233,7 @@ entry = ('projects.html', site, '/projects.html')
 cases['fresh reload'] = (*entry, projects, 'reload')
 cases['unrelated activation on Back'] = (*entry, 'await unrelatedInput();')
 cases['card and fallback links'] = (*entry, 'projectLinks();')
+cases['Code on reload, filtering and history'] = (*entry, 'codeHistory();', 'reload')
 cases['interrupted start'] = (*entry, "await interrupted('resolve');")
 cases['late rejection after Back'] = (*entry, "await interrupted('reject');")
 for mode in ('throw', 'reject'):

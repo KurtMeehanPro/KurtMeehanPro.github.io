@@ -1,7 +1,7 @@
 // Browser inputs for Projects only. Native media events can be trusted even
 // when the browser restored playback without any new control activation.
 const VIEW = 'page_view', DOLLS = 'russian_nesting_dolls_click';
-const UPDRAFT = 'little_updraft_click', TITANIC = 'survive_titanic_click';
+const UPDRAFT = 'little_updraft_click', TITANIC = 'survive_titanic_click', CODE = 'code_click';
 const activation = navigator.userActivation;
 playButton.hidden = true;
 const playLabel = { textContent: 'Play' };
@@ -292,16 +292,35 @@ function legacyPlay() {
 
 function projectLinks() {
   show(false); phase('entry', VIEW);
-  for (const [link, name] of [[little, UPDRAFT], [titanic, TITANIC], [fallback, DOLLS]]) {
+  for (const [link, name] of [[little, UPDRAFT], [titanic, TITANIC], [codeCard, CODE], [fallback, DOLLS]]) {
     link.fire('click', { defaultPrevented: true });
+    link.fire('auxclick', { button: 1, defaultPrevented: true });
+    link.fire('click', { button: 1 }); // Middle is counted only on auxclick.
+    link.fire('click', { button: 2 });
     link.fire('auxclick', { button: 2 });
     link.fire('contextmenu');
     phase('non-activations');
-    for (const [type, options] of [['click', {}], ['click', { detail: 0 }], ['auxclick', { button: 1 }]]) {
+    for (const [type, options] of [['click', { detail: 1 }], ['click', { detail: 0 }], ['auxclick', { button: 1 }]]) {
       assert(!link.fire(type, options).defaultPrevented, 'link blocked');
       phase('link activation', name);
     }
   }
+}
+
+function codeHistory() {
+  show(false); phase('reload', VIEW);
+  for (const button of buttonList) button.fire('click');
+  phase('filters');
+  leave(true, codeCard, CODE);
+  show(true); phase('Back from Code', VIEW);
+  // Forward to the existing destination does not reactivate the card.
+  window.fire('pagehide', { persisted: true }); visible(false);
+  phase('Forward');
+  show(true); phase('second Back', VIEW);
+  codeCard.fire('keydown', { key: 'Enter' });
+  phase('key alone');
+  assert(!codeCard.fire('click', { detail: 0 }).defaultPrevented, 'Code navigation blocked');
+  phase('keyboard activation after Back', CODE);
 }
 
 async function offline(mode) {
@@ -312,12 +331,14 @@ async function offline(mode) {
   playing(); phase('offline duplicate');
   assert(!titanic.fire('click').defaultPrevented, 'offline navigation blocked');
   phase('offline card', TITANIC);
+  assert(!codeCard.fire('click').defaultPrevented, 'offline Code navigation blocked');
+  phase('offline Code card', CODE);
   leave(false);
 }
 
 async function gated() {
   show(false);
-  little.fire('click'); titanic.fire('click'); fallback.fire('click');
+  little.fire('click'); titanic.fire('click'); codeCard.fire('click'); fallback.fire('click');
   phase('disallowed origin or path');
   await deliberateStart('mouse', []);
 }
@@ -338,11 +359,8 @@ async function historySequence() {
   show(true); playing(); film.fire('pause');
   phase('finished, Back from Titanic', VIEW);
   assert(film.paused, 'finished media restarted');
-  const code = new Target();
-  assert(!code.fire('click').defaultPrevented, 'Code navigation blocked');
-  phase('untracked Code link');
-  window.fire('pagehide', { persisted: true });
-  visible(false); show(true); playing(); film.fire('pause');
+  leave(true, codeCard, CODE);
+  show(true); playing(); film.fire('pause');
   phase('finished, Back from Code', VIEW);
   await deliberateStart('keyboard');
   // No link handler, as with browser history or a new URL in the same tab.

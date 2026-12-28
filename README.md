@@ -26,8 +26,10 @@ names to the shared KM Analytics endpoint from the deployed splash and Projects
 pages. No cookies or identifiers are sent. Cloudflare handles ordinary network
 information on receipt. Reports are best effort and cannot block site behavior.
 A page view is counted on each `pageshow`, including back/forward restoration.
-Project links count normal, keyboard and middle-button activations. Context-menu
-open/copy is intentionally not counted.
+Project links count primary clicks, keyboard activations and middle clicks.
+The Code card opens the GitHub profile and reports `code_click` under
+`portfolio / projects`. Filtering, history navigation, canceled activations
+and context-menu actions add no Code clicks.
 
 The embedded film reports `russian_nesting_dolls_click` once per view when
 the browser confirms playback requested by the Play button. Failed or

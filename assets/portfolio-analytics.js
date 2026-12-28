@@ -46,6 +46,8 @@
     'little_updraft_click');
   trackLink(document.querySelector('#game-cards a[href="/survive-titanic/"]'),
     'survive_titanic_click');
+  trackLink(document.querySelector('section[aria-labelledby="code-label"] a[href="https://github.com/KurtMeehanPro"]'),
+    'code_click');
 
   // Only the player's confirmed first Play action emits filmstart. Safari
   // can fire native media events on history restoration, even while paused.

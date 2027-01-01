@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300" width="300" height="300" role="img" aria-labelledby="woven-title">
+  <title id="woven-title">Beta</title>
+  <defs>
+    <linearGradient id="cotton" x2="0%" y2="100%">
+      <stop stop-color="#efc79f"/>
+      <stop offset=".08" stop-color="#e7b88f"/>
+      <stop offset=".52" stop-color="#dfaa7e"/>
+      <stop offset=".91" stop-color="#d69e74"/>
+      <stop offset="1" stop-color="#b37a51"/>
+    </linearGradient>
+    <linearGradient id="dressing" x2="0%" y2="100%">
+      <stop stop-color="#f8d8b6"/>
+      <stop offset=".26" stop-color="#f0c69d"/>
+      <stop offset=".74" stop-color="#ecc197"/>
+      <stop offset="1" stop-color="#d8a47d"/>
+    </linearGradient>
+    <linearGradient id="fold">
+      <stop stop-color="#784122" stop-opacity="0"/>
+      <stop offset=".055" stop-color="#804226" stop-opacity=".26"/>
+      <stop offset=".099" stop-color="#fff0cc" stop-opacity=".31"/>
+      <stop offset=".21" stop-color="#ffedcd" stop-opacity="0"/>
+      <stop offset=".79" stop-color="#ffedcd" stop-opacity="0"/>
+      <stop offset=".91" stop-color="#fff0cc" stop-opacity=".23"/>
+      <stop offset=".95" stop-color="#824424" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#653319" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Over-and-under pairs of warp and weft. -->
+    <pattern id="linen" patternUnits="userSpaceOnUse" width="6" height="6">
+      <path d="M.35 1.35h2.3m.7 3h2.3M1.35 3.35v2.3m3-5.3v2.3" fill="none" stroke="#fff7dc" stroke-opacity=".37" stroke-width="1.05" stroke-linecap="round"/>
+      <path d="M.4 2.6h2.2m.8 3h2.2M2.6 3.4v2.2m3-5.2v2.2" fill="none" stroke="#824827" stroke-opacity=".24" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="bore" x2="0%" y2="100%">
+      <stop stop-color="#693c25"/>
+      <stop offset="1" stop-color="#ab714d"/>
+    </linearGradient>
+    <g id="punch">
+      <circle r="2.75" cy=".65" fill="#ffe2bd" opacity=".8"/>
+      <circle r="2.47" cy="-.15" fill="url(#bore)"/>
+      <circle r="1.47" cy="-.34" fill="#442b26" opacity=".79"/>
+    </g>
+    <path id="type" fill-rule="evenodd" d="M82 23H95.1C102.2 23 106.2 26.1 106.2 31.8C106.2 35 104.6 37.5 101.7 38.8C105.4 39.9 107.6 42.7 107.6 46.8C107.6 53.2 103.1 57 95.4 57H82ZM90 29.5V36.2H94.2C96.9 36.2 98.4 35 98.4 32.8C98.4 30.6 97 29.5 94.3 29.5ZM90 42.4V50.4H95.1C98 50.4 99.5 49 99.5 46.4C99.5 43.7 97.8 42.4 94.9 42.4ZM114 23H136.4V29.9H122V36.2H134.6V43H122V50.1H136.8V57H114ZM141.2 23H167.2V30.1H158.3V57H150.1V30.1H141.2ZM178.1 23H187.7L199.1 57H190.5L188.6 50.6H176.9L175.1 57H166.8ZM182.8 30.6L178.8 44.1H186.7Z"/>
+    <!-- The card planes meet the front at x=22 and y=22. Both ends turn
+         behind that plane. Keep the outside seam clear of the SVG bounds. -->
+    <path id="tape" d="M165.7 27 Q174 18.7 175 13 Q177 6 190 6 H266 Q286 6 271.3 26 L26 271.3 Q6 286 6 266 V190 Q6 177 13 175 Q18.7 174 27 165.7 Z"/>
+    <clipPath id="edge"><use xlink:href="#tape"/></clipPath>
+    <linearGradient id="turn" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="6" y2="33">
+      <stop stop-color="#592e1e"/><stop offset=".2" stop-color="#895336"/>
+      <stop offset=".36" stop-color="#ad7050"/><stop offset=".5" stop-color="#d99567"/>
+      <stop offset=".62" stop-color="#ffdfb9"/><stop offset=".71" stop-color="#ffebcf" stop-opacity=".84"/>
+      <stop offset=".86" stop-color="#ffd1a9" stop-opacity=".38"/><stop offset="1" stop-color="#ffc397" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgeLight" x2="1" y2="0">
+      <stop stop-color="#ffdfbd" stop-opacity="0"/><stop offset=".26" stop-color="#fff3df"/>
+      <stop offset=".73" stop-color="#ffefd9"/><stop offset="1" stop-color="#ffe1b9" stop-opacity="0"/>
+    </linearGradient>
+    <g id="turnover">
+      <path d="M164 5H285V33H164Z" fill="url(#turn)"/>
+      <path d="M168 23Q214 21.5 277 23" stroke="url(#edgeLight)" stroke-width="2.3" fill="none"/>
+      <path d="M175 12 Q184 8.5 202 9H267 Q273 9 276 13" stroke="#603420" opacity=".72" fill="none" stroke-width="1.7"/>
+    </g>
+    <g id="wing">
+      <use xlink:href="#punch" x="53.5" y="15"/>
+      <use xlink:href="#punch" x="40.5" y="15"/>
+      <use xlink:href="#punch" x="27.5" y="15"/>
+      <use xlink:href="#punch" x="60" y="27.5"/>
+      <use xlink:href="#punch" x="47" y="27.5"/>
+      <use xlink:href="#punch" x="34" y="27.5"/>
+      <use xlink:href="#punch" x="21" y="27.5"/>
+      <use xlink:href="#punch" x="53.5" y="40"/>
+      <use xlink:href="#punch" x="40.5" y="40"/>
+      <use xlink:href="#punch" x="27.5" y="40"/>
+      <use xlink:href="#punch" x="14.5" y="40"/>
+      <use xlink:href="#punch" x="1.5" y="40"/>
+      <use xlink:href="#punch" x="60" y="52.5"/>
+      <use xlink:href="#punch" x="47" y="52.5"/>
+      <use xlink:href="#punch" x="34" y="52.5"/>
+      <use xlink:href="#punch" x="21" y="52.5"/>
+      <use xlink:href="#punch" x="8" y="52.5"/>
+      <use xlink:href="#punch" x="-5" y="52.5"/>
+      <use xlink:href="#punch" x="53.5" y="65"/>
+      <use xlink:href="#punch" x="40.5" y="65"/>
+      <use xlink:href="#punch" x="27.5" y="65"/>
+      <use xlink:href="#punch" x="14.5" y="65"/>
+      <use xlink:href="#punch" x="1.5" y="65"/>
+      <use xlink:href="#punch" x="-11.5" y="65"/>
+      <use xlink:href="#punch" x="-24.5" y="65"/>
+    </g>
+  </defs>
+  <use xlink:href="#tape" transform="translate(.8 2.4)" fill="#69402d" opacity=".88"/>
+  <use xlink:href="#tape" fill="#d59b72" stroke="#985f40" stroke-width="1.2"/>
+  <g clip-path="url(#edge)">
+    <g transform="translate(122.5 122.5) rotate(-45) translate(-140 -40)">
+      <rect x="-65" y="3" width="410" height="74" fill="url(#cotton)"/>
+      <path d="M-65 4H345" stroke="#ffdfb9" stroke-width="1.8"/>
+      <path d="M-65 76H345" stroke="#b77e58" stroke-width="1.6"/>
+      <rect x="74" y="9" width="132" height="62" rx="9" fill="url(#dressing)"/>
+      <rect x="65" y="7" width="150" height="66" rx="10" fill="url(#fold)"/>
+      <path d="M78 12Q80 9 86 9H194Q200 9 202 12" fill="none" stroke="#ffe4c6" stroke-width="1.4"/>
+      <path d="M78 68Q80 71 86 71H194Q200 71 202 68" fill="none" stroke="#a76e4f" stroke-opacity=".68" stroke-width="1.5"/>
+      <rect x="-65" y="3" width="410" height="74" fill="url(#linen)"/>
+      <use xlink:href="#wing"/>
+      <use xlink:href="#wing" transform="translate(280 0) scale(-1 1)"/>
+      <use xlink:href="#type" fill="#fff3d6" opacity=".52" transform="translate(0 .9)"/>
+      <use xlink:href="#type" fill="#412518"/>
+    </g>
+    <use xlink:href="#turnover"/>
+    <use xlink:href="#turnover" transform="matrix(0 1 1 0 0 0)"/>
+  </g>
+</svg>

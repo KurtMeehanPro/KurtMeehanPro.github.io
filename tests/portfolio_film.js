@@ -2,6 +2,7 @@
 // when the browser restored playback without any new control activation.
 const VIEW = 'page_view', DOLLS = 'russian_nesting_dolls_click';
 const UPDRAFT = 'little_updraft_click', TITANIC = 'survive_titanic_click', CODE = 'code_click';
+const DOTS = 'dots_and_dashes_click';
 const activation = navigator.userActivation;
 playButton.hidden = true;
 const playLabel = { textContent: 'Play' };
@@ -129,6 +130,36 @@ function finish() {
   film.fire('ended');
 }
 
+function selectFilter(name) {
+  buttonList.find(b => b.dataset.filter === name).fire('click');
+  for (const b of buttonList)
+    assert(b.attrs['aria-pressed'] === String(b.dataset.filter === name), 'pressed state: ' + name);
+}
+
+async function betaFilter() {
+  show(false); phase('entry', VIEW);
+  await deliberateStart('keyboard');
+  const check = (name, ...visibleCards) => {
+    selectFilter(name);
+    for (const card of [little, titanic, dots, filmCard])
+      assert(card.hidden === !visibleCards.includes(card), name + ': ' + card.dataset.category);
+    phase('filter ' + name);
+  };
+  check('beta', titanic, dots);
+  assert(film.paused, 'Beta must pause the film');
+  for (const [type, options] of [['click', {detail: 1}], ['click', {detail: 0}], ['auxclick', {button: 1}]])
+    assert(!dots.fire(type, options).defaultPrevented, 'Dots navigation blocked');
+  phase('Dots from Beta', DOTS, DOTS, DOTS);
+  titanic.fire('click'); phase('Titanic still tracked', TITANIC);
+  check('education', dots);
+  check('ai', titanic);
+  check('arcade', little);
+  check('videos', filmCard);
+  check('beta', titanic, dots);
+  check('all', little, titanic, dots, filmCard);
+  assert(film.paused, 'showing the film must not restart it');
+}
+
 function sameView() {
   film.currentTime = 5;
   film.fire('waiting'); playing();
@@ -136,11 +167,11 @@ function sameView() {
   film.pause(); requestPlay(); playing();
   fullscreen(false);
   const before = paused;
-  buttonList[1].fire('click');
+  selectFilter('arcade');
   assert(filmCard.hidden && film.paused && paused === before + 1, 'filter must pause hidden video');
   requestPlay(); playing();
   assert(film.paused, 'a hidden film must stay paused');
-  buttonList[3].fire('click');
+  selectFilter('videos');
   assert(!filmCard.hidden && little.hidden && titanic.hidden, 'video filter');
   requestPlay(); playing();
   finish();
@@ -180,7 +211,7 @@ async function unrelatedInput() {
   leave(true);
   show(true); phase('Back', VIEW);
   activation.isActive = true;
-  buttonList[3].fire('click');
+  selectFilter('videos');
   playing();
   phase('filter plus stale media');
   film.fire('pointerdown', { pointerType: 'mouse', isPrimary: true });
@@ -223,7 +254,7 @@ async function semanticClick() {
   playButton.fire('click', { isTrusted: false });
   playButton.fire('click', { defaultPrevented: true });
   visible(false); playButton.fire('click'); visible(true);
-  buttonList[1].fire('click'); playButton.fire('click'); buttonList[3].fire('click');
+  selectFilter('arcade'); playButton.fire('click'); selectFilter('videos');
   assert(!attempts.length, 'scripted, prevented or hidden click started playback');
   await deliberateStart('keyboard');
   leave(true); show(true); phase('Back', VIEW);
@@ -262,14 +293,14 @@ async function cancelPlay(cause) {
   show(false); phase('entry', VIEW);
   const pending = press('mouse');
   if (cause === 'pause') film.pause();
-  if (cause === 'filter') buttonList[1].fire('click');
+  if (cause === 'filter') selectFilter('arcade');
   if (cause === 'error') { film.error = { code: 3 }; film.fire('error'); }
   if (cause === 'hidden') visible(false);
   if (cause === 'ended') film.ended = true; // Promise wins the race with the queued ended event.
   pending.resolve();
   await Promise.resolve();
   phase('interruption by ' + cause);
-  if (cause === 'filter') buttonList[3].fire('click');
+  if (cause === 'filter') selectFilter('videos');
   if (cause === 'hidden') visible(true);
   await deliberateStart('touch');
 }
@@ -292,7 +323,7 @@ function legacyPlay() {
 
 function projectLinks() {
   show(false); phase('entry', VIEW);
-  for (const [link, name] of [[little, UPDRAFT], [titanic, TITANIC], [codeCard, CODE], [fallback, DOLLS]]) {
+  for (const [link, name] of [[little, UPDRAFT], [titanic, TITANIC], [dots, DOTS], [codeCard, CODE], [fallback, DOLLS]]) {
     link.fire('click', { defaultPrevented: true });
     link.fire('auxclick', { button: 1, defaultPrevented: true });
     link.fire('click', { button: 1 }); // Middle is counted only on auxclick.
@@ -305,6 +336,20 @@ function projectLinks() {
       phase('link activation', name);
     }
   }
+}
+
+function dotsHistory() {
+  show(false); phase('reload', VIEW);
+  selectFilter('education');
+  dots.fire('click', {isTrusted: false});
+  dots.fire('auxclick', {button: 1, isTrusted: false});
+  dots.fire('keydown', {key: 'Enter'});
+  phase('filter, programmatic clicks and key alone');
+  leave(true, dots, DOTS);
+  show(true); phase('Back from Dots', VIEW);
+  selectFilter('beta');
+  selectFilter('all');
+  phase('filters after Back');
 }
 
 function codeHistory() {
@@ -331,6 +376,8 @@ async function offline(mode) {
   playing(); phase('offline duplicate');
   assert(!titanic.fire('click').defaultPrevented, 'offline navigation blocked');
   phase('offline card', TITANIC);
+  assert(!dots.fire('click').defaultPrevented, 'offline Dots navigation blocked');
+  phase('offline Dots card', DOTS);
   assert(!codeCard.fire('click').defaultPrevented, 'offline Code navigation blocked');
   phase('offline Code card', CODE);
   leave(false);
@@ -338,7 +385,7 @@ async function offline(mode) {
 
 async function gated() {
   show(false);
-  little.fire('click'); titanic.fire('click'); codeCard.fire('click'); fallback.fire('click');
+  little.fire('click'); titanic.fire('click'); dots.fire('click'); codeCard.fire('click'); fallback.fire('click');
   phase('disallowed origin or path');
   await deliberateStart('mouse', []);
 }
@@ -401,8 +448,8 @@ async function filterRace() {
   const stale = press('touch');
   // Simulate a pending play request still paused when the card is hidden.
   film.paused = true;
-  buttonList[1].fire('click');
-  buttonList[3].fire('click');
+  selectFilter('arcade');
+  selectFilter('videos');
   film.paused = false;
   stale.resolve();
   await Promise.resolve();

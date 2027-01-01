@@ -5,7 +5,7 @@ The KM avatar on [kurtmeehanpro.github.io](https://kurtmeehanpro.github.io/) ope
 ## Site files
 
 - `index.html` displays the `avatar.png` splash screen.
-- `projects.html` and `games.css` display the projects and GitHub profile. Visitors can filter by Games, AI Games and Demos, or Videos.
+- `projects.html` and `games.css` display the projects and GitHub profile. Visitors can filter by Games, AI Games and Demos, Education, or Videos. Beta shows projects marked with `data-status="beta"` across categories.
 - `games.html` redirects old bookmarks to `projects.html`, preserving the query and fragment when JavaScript is enabled.
 - `.nojekyll` tells GitHub Pages to serve the files without Jekyll processing.
 
@@ -26,7 +26,9 @@ names to the shared KM Analytics endpoint from the deployed splash and Projects
 pages. No cookies or identifiers are sent. Cloudflare handles ordinary network
 information on receipt. Reports are best effort and cannot block site behavior.
 A page view is counted on each `pageshow`, including back/forward restoration.
-Project links count primary clicks, keyboard activations and middle clicks.
+Tracked links count primary clicks, keyboard activations and middle clicks.
+The Dots and Dashes card reports `dots_and_dashes_click` under `portfolio / projects`
+on trusted activation. Filtering and returning to Projects do not count as clicks.
 The Code card opens the GitHub profile and reports `code_click` under
 `portfolio / projects`. Filtering, history navigation, canceled activations
 and context-menu actions add no Code clicks.

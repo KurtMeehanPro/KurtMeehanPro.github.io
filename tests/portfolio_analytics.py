@@ -68,16 +68,17 @@ class Target {
   focus() {document.activeElement=this;}
 }
 let splashLink = new Target(), hint = new Target(), little = new Target(),
-    titanic = new Target(), codeCard = new Target(), film = new Target(), fallback = new Target(),
+    titanic = new Target(), dots = new Target(), codeCard = new Target(), film = new Target(), fallback = new Target(),
     filmCard = new Target(), playButton = new Target(), filterMock=new Target(), buttonList=[];
 let paused=0;
 film.querySelector=(q)=>q==='a'?fallback:null;
 splashLink.querySelector=(q)=>q==='.click-hint'?hint:null;
-for (const [card,category] of [[little,'arcade'],[titanic,'ai'],[filmCard,'videos']]) {
+for (const [card,category] of [[little,'arcade'],[titanic,'ai'],[dots,'education'],[filmCard,'videos']]) {
   card.dataset.category=category;
   card.querySelector=(q)=>q==='video'&&card===filmCard?film:null;
 }
-for (const filter of ['all','arcade','ai','videos']) {
+titanic.dataset.status=dots.dataset.status='beta';
+for (const filter of ['all','arcade','ai','education','videos','beta']) {
   const b=new Target();b.dataset.filter=filter;buttonList.push(b);
 }
 filterMock.hidden=true; filterMock.querySelectorAll=()=>buttonList;
@@ -94,6 +95,7 @@ globalThis.document=window.document=Object.assign(new Target(),{
       'main a':splashLink,
       '#game-cards a[href="/little-updraft/"]':little,
       '#game-cards a[href="/survive-titanic/"]':titanic,
+      '#game-cards a[href="/dots-and-dashes/"]':dots,
       'section[aria-labelledby="code-label"] a[href="https://github.com/KurtMeehanPro"]':codeCard,
       '.film video':film,
       '.film-play':playButton,
@@ -102,7 +104,7 @@ globalThis.document=window.document=Object.assign(new Target(),{
   },
   querySelectorAll(q){
     if (q==='#game-filters button[data-filter]') return buttonList;
-    assert(q==='#game-cards [data-category]','selector');return [little,titanic,filmCard];
+    assert(q==='#game-cards [data-category]','selector');return [little,titanic,dots,filmCard];
   },
   getElementById(q){assert(q==='game-filters','filter id');return filterMock;}
 });
@@ -169,7 +171,7 @@ film.fire('loadedmetadata'); film.fire('canplay');
 phase('no autoplay');
 await deliberateStart('mouse');
 sameView();
-buttonList[0].fire('click');
+selectFilter('all');
 leave(false); phase('old document discarded');
 """
 
@@ -201,11 +203,31 @@ assert JSC.exists(), 'macOS JavaScriptCore command line tool unavailable'
 site = 'https://kurtmeehanpro.github.io'
 local = 'http://localhost:8000'
 doc = Page(ROOT / 'projects.html')
-assert {a.get('href') for t, a in doc.tags if t == 'a'} >= {'/little-updraft/', '/survive-titanic/'}
+filters = [a for t,a in doc.tags if t=='button' and 'data-filter' in a]
+assert sorted(a['data-filter'] for a in filters) == ['ai','all','arcade','beta','education','videos']
+for a in filters:
+    assert a['aria-controls']=='game-cards' and a['type']=='button'
+    assert a['aria-pressed']==('true' if a['data-filter']=='all' else 'false')
+assert {(a.get('href'),a['data-category'],a.get('data-status')) for t,a in doc.tags if 'data-category' in a} == {
+    ('/little-updraft/', 'arcade', None),
+    ('/survive-titanic/', 'ai', 'beta'),
+    ('/dots-and-dashes/', 'education', 'beta'),
+    (None, 'videos', None),
+}
+badges = [a for t,a in doc.tags if t=='img' and 'beta-badge' in a.get('class','').split()]
+assert len(badges)==2 and all(a['alt']=='Beta' and (ROOT / a['src']).is_file() for a in badges)
+tapper = next(i for i,(t,a) in enumerate(doc.tags) if t=='a' and a.get('href')=='/dots-and-dashes/')
+picture, motion, still = doc.tags[tapper+1:tapper+4]
+assert picture[0]=='picture' and 'art' in picture[1]['class'].split()
+assert motion[0]=='source' and motion[1]['type']=='image/gif'
+assert motion[1]['media']=='(prefers-reduced-motion: no-preference)' and motion[1]['srcset']=='assets/j48.gif'
+assert still[0]=='img' and still[1]['alt']=='' and still[1]['src']=='assets/j48.webp'
+assert (ROOT / motion[1]['srcset']).read_bytes()[:6] == b'GIF89a'
+assert (ROOT / still[1]['src']).read_bytes()[8:12] == b'WEBP'
 assert any(t=='footer' and a.get('class')=='analytics-notice' for t,a in doc.tags)
 assert not any(t=='footer' for t,a in Page(ROOT/'index.html').tags)
 assert any(t=='a' and a.get('href')=='assets/videos/russian-nesting-dolls/film.mp4' for t,a in doc.tags)
-assert next(a['src'] for t,a in doc.tags if t=='script' and 'src' in a) == SENDER + '?v=18'
+assert next(a['src'] for t,a in doc.tags if t=='script' and 'src' in a) == SENDER + '?v=20'
 video, = [a for t,a in doc.tags if t=='video']
 assert video['src']=='assets/videos/russian-nesting-dolls/film.mp4'
 assert video['poster']=='assets/videos/russian-nesting-dolls/poster.jpg'
@@ -216,7 +238,7 @@ assert play['aria-controls'] == video['id']
 code_card, = doc.code_links
 assert code_card['href'] == 'https://github.com/KurtMeehanPro'
 assert 'game' in code_card['class'].split() and 'target' not in code_card
-assert any(t=='script' and a.get('src')==SENDER+'?v=18' for t,a in Page(ROOT/'index.html').tags)
+assert any(t=='script' and a.get('src')==SENDER+'?v=20' for t,a in Page(ROOT/'index.html').tags)
 
 # Each case gets a fresh JS global scope. Only cache hits reuse the original
 # document. Collect all failures so a false positive cannot mask a missed play.
@@ -232,6 +254,8 @@ cases = {
 entry = ('projects.html', site, '/projects.html')
 cases['fresh reload'] = (*entry, projects, 'reload')
 cases['unrelated activation on Back'] = (*entry, 'await unrelatedInput();')
+cases['Dots activations and history'] = (*entry, 'dotsHistory();', 'reload')
+cases['Beta and Education filters across categories'] = (*entry, 'await betaFilter();')
 cases['card and fallback links'] = (*entry, 'projectLinks();')
 cases['Code on reload, filtering and history'] = (*entry, 'codeHistory();', 'reload')
 cases['interrupted start'] = (*entry, "await interrupted('resolve');")

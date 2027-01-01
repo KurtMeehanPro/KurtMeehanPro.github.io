@@ -24,10 +24,10 @@
     }
   }
 
-  function trackLink(link, event) {
+  function trackLink(link, event, { trustedOnly = false } = {}) {
     if (!link) return;
     const track = e => {
-      if (e.defaultPrevented) return;
+      if (e.defaultPrevented || (trustedOnly && !e.isTrusted)) return;
       if ((e.type === 'click' && e.button === 0) ||
           (e.type === 'auxclick' && e.button === 1)) report(event);
     };
@@ -46,6 +46,8 @@
     'little_updraft_click');
   trackLink(document.querySelector('#game-cards a[href="/survive-titanic/"]'),
     'survive_titanic_click');
+  trackLink(document.querySelector('#game-cards a[href="/dots-and-dashes/"]'),
+    'dots_and_dashes_click', { trustedOnly: true });
   trackLink(document.querySelector('section[aria-labelledby="code-label"] a[href="https://github.com/KurtMeehanPro"]'),
     'code_click');
 
